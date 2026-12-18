@@ -4,8 +4,9 @@
 ### 1. Project Overview
 
 This project demonstrates an end-to-end machine learning
-workflow for credit risk classification using Python
-and synthetically generated data.
+workflow for credit risk classification using Python,
+synthetic data and the publicly available UCI Default
+of Credit Card Clients dataset.
 
 The objective is to compare traditional statistical
 modelling techniques with advanced machine learning
@@ -27,8 +28,9 @@ The project demonstrates:
 - Continuous Integration using GitHub Actions
 - Reproducible analytical workflows
 
-All datasets are synthetic. No confidential banking
-or customer information is used.
+The project uses synthetic data and a public historical
+credit-card dataset. No confidential Rabobank or
+proprietary banking data is used.
 
 ---
 
@@ -47,7 +49,7 @@ or customer information is used.
 
 ---
 
-### 3. Model Development
+### 3. Synthetic Data Model Development
 
 The project uses a synthetic binary classification
 dataset generated using scikit-learn.
@@ -101,7 +103,7 @@ and therefore requires additional assessment.
 
 ---
 
-### 4. Model Performance Evaluation
+### 4. Synthetic Data Model Performance Evaluation
 
 Model performance is evaluated using three metrics.
 
@@ -201,6 +203,133 @@ do not represent regulatory acceptance criteria.
 
 ---
 
+---
+
+## Real-World Credit Risk Champion–Challenger Analysis
+
+### Dataset
+
+**Source:** UCI Default of Credit Card Clients
+
+The experiment extends the synthetic-data framework
+to a historical credit-card default dataset.
+
+Dataset characteristics:
+
+- Observations: 30,000
+- Explanatory variables available: 23
+- Observed default rate: 22.12%
+- Training sample: 60%
+- Validation sample: 20%
+- Test sample: 20%
+
+The primary experiment excludes the customer identifier
+and demographic variables (X2–X5).
+
+The remaining features capture credit limits,
+repayment history, bill amounts and payment behaviour.
+
+### Model Development
+
+Three models were trained using the same
+training, validation and test samples:
+
+1. Logistic Regression: Traditional statistical benchmark
+2. Random Forest: Machine-learning challenger
+3. XGBoost: Gradient-boosting challenger
+
+Model performance was evaluated using ROC-AUC,
+Gini coefficient and Brier score.
+
+### Validation Results
+
+| Metric | Logistic Regression | Random Forest | XGBoost |
+|--------|---------------------|---------------|---------|
+| ROC-AUC | 0.7055 | 0.7654 | **0.7745** |
+| Gini | 0.4110 | 0.5308 | **0.5491** |
+| Brier Score | 0.1486 | **0.1396** | 0.1810 |
+
+### Test Results
+
+| Metric | Logistic Regression | Random Forest | XGBoost |
+|--------|---------------------|---------------|---------|
+| ROC-AUC | 0.7214 | 0.7765 | **0.7848** |
+| Gini | 0.4428 | 0.5530 | **0.5696** |
+| Brier Score | 0.1444 | **0.1349** | 0.1779 |
+
+Higher ROC-AUC and Gini values indicate stronger
+discrimination.
+
+Lower Brier scores indicate better probability accuracy.
+
+### Key Findings
+
+**1. Discriminatory Performance**
+
+XGBoost achieved the highest test ROC-AUC of 0.7848.
+
+Random Forest achieved 0.7765, while Logistic
+Regression achieved 0.7214.
+
+Both machine-learning challengers demonstrated
+stronger discrimination than the statistical benchmark.
+
+**2. Probability Accuracy**
+
+Random Forest achieved the lowest test Brier
+score of 0.1349.
+
+XGBoost achieved a Brier score of 0.1779,
+despite having the highest ROC-AUC.
+
+This highlights the importance of evaluating
+probability accuracy alongside discrimination.
+
+**3. XGBoost Calibration Considerations**
+
+The XGBoost implementation uses class weighting
+through the scale_pos_weight parameter.
+
+Class weighting may affect probability calibration
+even when discriminatory performance improves.
+
+Further investigation is planned to compare:
+
+- Weighted XGBoost
+- Unweighted XGBoost
+- Probability-calibrated XGBoost
+
+The objective is to investigate whether probability
+accuracy can be improved while preserving
+discriminatory performance.
+
+**4. Champion–Challenger Assessment**
+
+XGBoost demonstrated the strongest discrimination,
+while Random Forest achieved the best Brier score.
+
+The results do not establish a definitive
+production champion.
+
+Additional validation would be required to assess
+calibration, stability, interpretability and
+model complexity.
+
+### Limitations
+
+- Historical Taiwanese consumer credit-card dataset
+- Single random training/validation/test split
+- No out-of-time validation
+- No production PD calibration
+- No independent model validation
+- No production deployment
+
+These results demonstrate model development
+and evaluation techniques rather than a
+production-ready credit risk model.
+
+---
+
 ### 7. Continuous Integration
 
 GitHub Actions automatically executes the
@@ -245,11 +374,11 @@ real-world credit risk drivers.
 
 ### SHAP Beeswarm Plot
 
-credit-risk-ds_ml/results/shap_beeswarm.png
+![XGBoost SHAP Beeswarm](credit-risk-ds_ml/results/shap_beeswarm.png)
 
 ### SHAP Feature Importance
 
-credit-risk-ds_ml/results/shap_feature_importance.png
+![XGBoost SHAP Feature Importance](credit-risk-ds_ml/results/shap_feature_importance.png)
 
 ### 9. Future Enhancements
 
@@ -264,6 +393,9 @@ Planned improvements include:
 - Statistical uncertainty assessment
 - Expanded champion–challenger validation
 
+- Real-world XGBoost probability calibration
+- SHAP explainability using real financial variables
+- Weighted versus unweighted XGBoost comparison
 ---
 
 ### 10. Project Limitations

@@ -307,6 +307,106 @@ production-ready credit risk model.
 
 ---
 
+## Real-World Credit Risk Model Explainability
+
+### Objective
+
+SHAP (SHapley Additive exPlanations) was implemented
+to explain predictions from the XGBoost model trained
+on the UCI Default of Credit Card Clients dataset.
+
+The analysis evaluates feature contributions using
+500 randomly selected observations from the
+held-out test sample.
+
+The model uses financial and repayment variables,
+excluding customer identifiers and demographic features.
+
+### Global Feature Importance
+
+The following table presents the ten most influential
+features ranked by mean absolute SHAP value.
+
+| Rank | Feature | Mean Absolute SHAP |
+|------|---------|-------------------|
+| 1 | Repayment_Status_Sep | 0.5044 |
+| 2 | Credit_Limit | 0.1731 |
+| 3 | Payment_Amount_Aug | 0.0979 |
+| 4 | Repayment_Status_Aug | 0.0970 |
+| 5 | Payment_Amount_Sep | 0.0826 |
+| 6 | Payment_Amount_Jul | 0.0808 |
+| 7 | Bill_Amount_Sep | 0.0793 |
+| 8 | Repayment_Status_Jul | 0.0779 |
+| 9 | Repayment_Status_Apr | 0.0687 |
+| 10 | Repayment_Status_Jun | 0.0531 |
+
+### Key Findings
+
+**1. Recent Repayment Behaviour**
+
+September repayment status was the most influential
+feature, with a mean absolute SHAP value of 0.5044.
+
+Higher repayment-status values generally increased
+the model's raw predicted default tendency.
+
+**2. Credit Limit**
+
+Credit limit was the second most influential feature.
+
+Higher credit limits generally contributed negatively
+to the model's raw output, while lower credit limits
+generally contributed positively.
+
+**3. Historical Payment Amounts**
+
+Payment amounts from August, September and July
+were among the most influential variables.
+
+Higher payment amounts generally reduced
+the model's raw predicted default tendency.
+
+**4. Historical Repayment Status**
+
+Repayment-status variables from earlier months
+also contributed to model predictions.
+
+This suggests that the model uses repayment
+patterns across multiple periods.
+
+### Model Explainability Considerations
+
+SHAP values explain how the trained model
+uses input variables.
+
+They do not establish causal relationships.
+
+For this binary XGBoost classifier, SHAP values
+are generally expressed on the raw log-odds scale,
+rather than directly as changes in default probability.
+
+The analysis explains the weighted XGBoost model
+used in the Champion–Challenger experiment.
+
+Further work will assess probability calibration,
+feature stability and model robustness.
+
+### Limitations
+
+- Explanations are based on 500 held-out observations.
+- Results depend on the fitted model and dataset.
+- Correlated features can affect SHAP attribution.
+- Feature importance does not establish causality.
+- The model has not undergone independent validation.
+
+### SHAP Feature Importance
+
+![Real-data SHAP feature importance](credit-risk-ds_ml/results/real_data_shap_importance.png)
+
+### SHAP Beeswarm Plot
+
+![Real-data SHAP beeswarm](credit-risk-ds_ml/results/real_data_shap_beeswarm.png)
+
 ### 6. Automated Model Testing
 
 Automated testing is implemented using pytest.

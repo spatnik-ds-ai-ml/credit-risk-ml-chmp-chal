@@ -1,0 +1,30 @@
+# Azure Repos: configure a Build Validation branch policy on main for PR checks.
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.11'
+    displayName: Use Python 3.11
+
+  - script: |
+      python -m pip install --upgrade pip
+      python -m pip install -r requirements.txt
+    displayName: Install dependencies
+
+  - script: |
+      python -m pytest tests -v --junitxml=test-results.xml
+    displayName: Run automated model tests
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results.xml
+      testRunTitle: Synthetic credit risk model CI

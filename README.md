@@ -180,29 +180,6 @@ is made based on these illustrative results.
 
 ---
 
-### 6. Automated Model Testing
-
-Automated testing is implemented using pytest.
-
-Tests cover:
-
-- Successful model execution
-- Training and testing sample sizes
-- Model performance thresholds
-- Valid ROC-AUC values
-- Valid Brier scores
-- Correct Gini calculation
-- Model reproducibility
-- Availability of all three model results
-
-These tests help identify unexpected changes
-in model behaviour during development.
-
-Performance thresholds are illustrative and
-do not represent regulatory acceptance criteria.
-
----
-
 ---
 
 ## Real-World Credit Risk Champion–Challenger Analysis
@@ -329,6 +306,30 @@ and evaluation techniques rather than a
 production-ready credit risk model.
 
 ---
+
+### 6. Automated Model Testing
+
+Automated testing is implemented using pytest.
+
+Tests cover:
+
+- Successful model execution
+- Training and testing sample sizes
+- Model performance thresholds
+- Valid ROC-AUC values
+- Valid Brier scores
+- Correct Gini calculation
+- Model reproducibility
+- Availability of all three model results
+
+These tests help identify unexpected changes
+in model behaviour during development.
+
+Performance thresholds are illustrative and
+do not represent regulatory acceptance criteria.
+
+---
+
 
 ### 7. Continuous Integration
 

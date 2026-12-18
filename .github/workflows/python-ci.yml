@@ -40,6 +40,10 @@ jobs:
         run: |
           python -m src.data_exploration
           
+      - name: Run real credit risk model comparison
+        run: |
+          python -m src.real_data_model
+          
       - name: Generate SHAP explanations
         run: |
           python -m src.shap_explainability

@@ -35,3 +35,14 @@ jobs:
       - name: Run model comparison
         run: |
           python -m src.model
+
+      - name: Generate SHAP explanations
+        run: |
+          python -m src.shap_explainability
+
+      - name: Upload SHAP charts
+        uses: actions/upload-artifact@v4
+        with:
+          name: shap-explainability
+          path: credit-risk-ds_ml/results/*.png
+          if-no-files-found: error

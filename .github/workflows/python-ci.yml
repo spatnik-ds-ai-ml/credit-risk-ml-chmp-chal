@@ -31,3 +31,7 @@ jobs:
       - name: Run automated tests
         run: |
           python -m pytest tests/ -v
+          
+      - name: Run model comparison
+        run: |
+          python -m src.model

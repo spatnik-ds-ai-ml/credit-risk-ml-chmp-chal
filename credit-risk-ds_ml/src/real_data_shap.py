@@ -149,4 +149,97 @@ def generate_real_data_shap():
 
     explainer = shap.TreeExplainer(model)
 
-    shap_values = explainer(X_
+    shap_values = explainer(X_sample)
+
+    # Validate SHAP output
+    assert shap_values.values.shape == X_sample.shape
+
+    assert np.isfinite(shap_values.values).all()
+
+    # Save charts in the project results folder
+    output_dir = (
+        Path(__file__).resolve().parent.parent
+        / "results"
+    )
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # --------------------------------------------------
+    # 5. SHAP Global Feature Importance
+    # --------------------------------------------------
+
+    print("Generating SHAP feature importance...")
+
+    plt.figure()
+
+    shap.plots.bar(
+        shap_values,
+        max_display=19,
+        show=False
+    )
+
+    plt.savefig(
+        output_dir / "real_data_shap_importance.png",
+        dpi=150,
+        bbox_inches="tight"
+    )
+
+    plt.close("all")
+
+    # --------------------------------------------------
+    # 6. SHAP Beeswarm Plot
+    # --------------------------------------------------
+
+    print("Generating SHAP beeswarm plot...")
+
+    plt.figure()
+
+    shap.plots.beeswarm(
+        shap_values,
+        max_display=19,
+        show=False
+    )
+
+    plt.savefig(
+        output_dir / "real_data_shap_beeswarm.png",
+        dpi=150,
+        bbox_inches="tight"
+    )
+
+    plt.close("all")
+
+    # --------------------------------------------------
+    # 7. Display feature importance rankings
+    # --------------------------------------------------
+
+    importance = pd.DataFrame({
+        "Feature": X_sample.columns,
+        "Mean_Absolute_SHAP": np.abs(
+            shap_values.values
+        ).mean(axis=0)
+    })
+
+    importance = importance.sort_values(
+        by="Mean_Absolute_SHAP",
+        ascending=False
+    )
+
+    print("\n=== TOP 10 IMPORTANT FEATURES ===")
+
+    print(
+        importance.head(10).to_string(
+            index=False
+        )
+    )
+
+    print("\nSHAP analysis completed successfully.")
+
+    return importance
+
+
+if __name__ == "__main__":
+
+    generate_real_data_shap()

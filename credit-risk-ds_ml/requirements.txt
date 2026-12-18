@@ -2,3 +2,6 @@ numpy>=1.26,<3
 scikit-learn>=1.4,<2
 pytest>=8,<10
 xgboost>=2.1,<4
+shap>=0.46,<1
+matplotlib>=3.8,<4
+pandas>=2.2,<3

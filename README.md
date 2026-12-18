@@ -1,24 +1,34 @@
-## Credit Risk Machine Learning & Model Validation
+# Credit Risk Machine Learning
+## Champion–Challenger Modelling & CI/CD
 
 ### 1. Project Overview
 
-This project demonstrates an end-to-end machine learning workflow
-for credit risk classification using Python and synthetic data.
+This project demonstrates an end-to-end machine learning
+workflow for credit risk classification using Python
+and synthetically generated data.
 
-The objective is to demonstrate how traditional statistical
-modelling and machine learning techniques can be developed,
-evaluated and validated using reproducible workflows.
+The objective is to compare traditional statistical
+modelling techniques with advanced machine learning
+algorithms within a reproducible model development
+and validation framework.
 
-The project focuses on:
+Three models are evaluated:
+
+- Logistic Regression (Benchmark / Champion)
+- Random Forest (Challenger 1)
+- XGBoost (Challenger 2)
+
+The project demonstrates:
 
 - Predictive modelling
+- Champion–Challenger model comparison
 - Model performance evaluation
-- Machine learning explainability
-- Automated testing
-- Continuous Integration (CI)
+- Automated model testing
+- Continuous Integration using GitHub Actions
+- Reproducible analytical workflows
 
-All datasets are synthetically generated. No confidential
-banking or customer information is used.
+All datasets are synthetic. No confidential banking
+or customer information is used.
 
 ---
 
@@ -27,10 +37,10 @@ banking or customer information is used.
 | Category | Technologies |
 |----------|-------------|
 | Programming | Python |
-| Machine Learning | scikit-learn |
-| Models | Random Forest |
-| Model Evaluation | ROC-AUC, Gini, Brier Score |
-| Automated Testing | pytest |
+| Machine Learning | scikit-learn, XGBoost |
+| Models | Logistic Regression, Random Forest, XGBoost |
+| Evaluation | ROC-AUC, Gini, Brier Score |
+| Testing | pytest |
 | Version Control | Git, GitHub |
 | CI/CD | GitHub Actions |
 | Azure DevOps | Azure Pipelines YAML configuration |
@@ -39,35 +49,68 @@ banking or customer information is used.
 
 ### 3. Model Development
 
-A Random Forest classification model is developed using
-synthetically generated binary classification data.
+The project uses a synthetic binary classification
+dataset generated using scikit-learn.
 
-The dataset contains:
+Dataset characteristics:
 
 - 1,500 observations
-- 12 features
-- An imbalanced binary target
-- A stratified training and testing split
+- 12 explanatory features
+- 6 informative features
+- 2 redundant features
+- Approximately 15% positive outcomes
+- Stratified training/testing split
 
-The model is trained using 75% of observations and
-evaluated on the remaining 25%.
+The dataset is divided into:
 
-The target variable represents a synthetic binary
-classification outcome.
+- Training: 75% (1,125 observations)
+- Testing: 25% (375 observations)
 
-This is a demonstration of PD-style modelling methodology,
-not a calibrated production Probability of Default model.
+All three models use the same training and testing
+observations to ensure a consistent comparison.
+
+#### Model 1: Logistic Regression
+
+Logistic Regression serves as the traditional
+statistical benchmark.
+
+The model uses standardized explanatory variables
+and provides a relatively interpretable baseline.
+
+#### Model 2: Random Forest
+
+Random Forest serves as the first machine-learning
+challenger.
+
+It combines multiple decision trees to capture
+nonlinear relationships and feature interactions.
+
+#### Model 3: XGBoost
+
+XGBoost serves as the second challenger.
+
+It uses gradient-boosted decision trees to model
+complex relationships and improve predictive
+discrimination.
+
+Class imbalance is addressed using the
+scale_pos_weight parameter.
+
+This weighting can affect probability calibration
+and therefore requires additional assessment.
 
 ---
 
 ### 4. Model Performance Evaluation
 
-Model performance is assessed using three metrics.
+Model performance is evaluated using three metrics.
 
 **ROC-AUC**
 
-Measures the model's ability to discriminate between
+Measures the ability to discriminate between
 positive and negative outcomes.
+
+Higher values indicate stronger discrimination.
 
 **Gini Coefficient**
 
@@ -77,119 +120,128 @@ Gini = 2 × ROC-AUC - 1
 
 **Brier Score**
 
-Measures the mean squared error between predicted
-probabilities and observed binary outcomes.
+Measures the mean squared difference between
+predicted probabilities and observed outcomes.
 
-Lower Brier scores indicate better probability accuracy.
+Lower values indicate better probability accuracy.
 
 #### Model Performance Results
 
-| Metric | Random Forest |
-|--------|---------------|
-| ROC-AUC | To be added |
-| Gini | To be added |
-| Brier Score | To be added |
+| Metric | Logistic Regression | Random Forest | XGBoost |
+|--------|---------------------|---------------|---------|
+| ROC-AUC | 0.8853 | 0.9506 | **0.9637** |
+| Gini | 0.7707 | 0.9012 | **0.9274** |
+| Brier Score | 0.0781 | **0.0574** | 0.0640 |
 
-Results will be populated from the reproducible
-model evaluation script.
-
----
-
-### 5. Model Explainability
-
-A planned extension of this project is to evaluate
-feature importance using permutation importance.
-
-This will help identify which synthetic features
-contribute most to predictive performance.
-
-The analysis will focus on:
-
-- Ranking influential features
-- Understanding model sensitivity
-- Identifying potentially unstable predictors
-- Supporting explainable modelling decisions
-
-Because the dataset is synthetic, feature importance
-will not be interpreted as real-world credit risk drivers.
+Results were generated using the synthetic
+test dataset and the reproducible Python
+model comparison workflow.
 
 ---
 
-### 6. Benchmark vs Challenger Model
+### 5. Champion–Challenger Assessment
 
-A planned extension will compare:
+#### Discriminatory Performance
 
-**Benchmark Model**
-- Logistic Regression
+XGBoost achieved the highest ROC-AUC of 0.9637.
 
-**Challenger Model**
-- Random Forest
+Random Forest achieved 0.9506, while
+Logistic Regression achieved 0.8853.
 
-Both models will be evaluated using the same
-training and testing observations.
+Both machine-learning challengers demonstrated
+stronger discrimination than the benchmark
+on the synthetic test dataset.
 
-The comparison will consider:
+#### Probability Accuracy
 
-- ROC-AUC
-- Gini coefficient
-- Brier Score
-- Model complexity
-- Interpretability
+Random Forest achieved the lowest Brier score
+of 0.0574.
 
-#### Model Comparison
+XGBoost achieved 0.0640, compared with
+0.0781 for Logistic Regression.
 
-| Metric | Logistic Regression | Random Forest |
-|--------|---------------------|---------------|
-| ROC-AUC | Pending | Pending |
-| Gini | Pending | Pending |
-| Brier Score | Pending | Pending |
+This indicates that Random Forest produced
+the most accurate probability predictions
+according to the Brier score.
 
-This comparison will demonstrate the trade-off
-between traditional statistical modelling
-and machine learning approaches.
+#### Model Selection Considerations
+
+XGBoost demonstrated the strongest discrimination,
+while Random Forest achieved the lowest Brier score.
+
+The results illustrate why model selection should
+consider multiple performance dimensions rather
+than ROC-AUC alone.
+
+No production champion replacement decision
+is made based on these illustrative results.
 
 ---
 
-### 7. Automated Model Testing
+### 6. Automated Model Testing
 
-The project implements automated testing using pytest.
+Automated testing is implemented using pytest.
 
-Current tests cover:
+Tests cover:
 
-- Successful model training
+- Successful model execution
 - Training and testing sample sizes
-- Minimum illustrative ROC-AUC threshold
-- Valid probability evaluation metrics
-- Reproducibility of model results
+- Model performance thresholds
+- Valid ROC-AUC values
+- Valid Brier scores
+- Correct Gini calculation
+- Model reproducibility
+- Availability of all three model results
 
-A future enhancement will compare challenger performance
-against predefined benchmark acceptance criteria.
+These tests help identify unexpected changes
+in model behaviour during development.
 
-Acceptance thresholds in this demonstration are
-illustrative and do not represent regulatory standards.
+Performance thresholds are illustrative and
+do not represent regulatory acceptance criteria.
 
 ---
 
-### 8. Continuous Integration
+### 7. Continuous Integration
 
-GitHub Actions automatically executes the Python
-testing workflow whenever changes are pushed
-to the main branch.
+GitHub Actions automatically executes the
+Python testing workflow when changes are
+pushed to the main branch.
 
-The CI pipeline performs the following steps:
+The CI pipeline:
 
-1. Checkout repository
-2. Configure Python environment
-3. Install dependencies
-4. Execute automated model tests
-5. Report test results
+1. Checks out the repository
+2. Configures the Python environment
+3. Installs required dependencies
+4. Executes automated tests
+5. Runs the model comparison
+6. Displays model performance results
 
-The workflow supports reproducibility,
-code quality and early identification of errors.
+This workflow supports reproducibility,
+automated quality checks and controlled
+model development.
 
-Azure Pipelines configuration is also included
-as an example of how the project could be
-integrated into Azure DevOps.
+An Azure Pipelines YAML configuration
+is also included as a demonstration of
+potential Azure DevOps integration.
+
+---
+
+### 8. Model Explainability
+
+A planned enhancement is to implement
+SHAP and permutation feature importance.
+
+The objective is to:
+
+- Identify influential synthetic features
+- Understand model sensitivity
+- Compare feature importance across models
+- Improve interpretability of complex models
+- Support explainable model development
+
+Since the dataset is synthetic, feature
+importance will not be interpreted as
+real-world credit risk drivers.
 
 ---
 
@@ -197,28 +249,30 @@ integrated into Azure DevOps.
 
 Planned improvements include:
 
-- Logistic Regression benchmark model
-- Random Forest challenger comparison
+- SHAP explainability for XGBoost
 - Permutation feature importance
-- Automated benchmark validation
-- Model calibration analysis
+- Probability calibration analysis
 - Population Stability Index monitoring
-- Automated model evaluation reports
+- Out-of-time validation using suitable data
+- Automated model comparison reports
+- Statistical uncertainty assessment
+- Expanded champion–challenger validation
 
 ---
 
 ### 10. Project Limitations
 
-This project is intended for educational and
-portfolio demonstration purposes.
+This project is intended for educational
+and portfolio demonstration purposes.
 
 Limitations include:
 
 - Synthetic rather than real banking data
+- Single training/testing split
 - No out-of-time validation
 - No production PD calibration
-- No regulatory model approval
+- No independent regulatory model validation
 - No deployment to a production environment
 
-The project demonstrates transferable data science
-and machine learning engineering capabilities.
+The results demonstrate transferable
+machine learning and model

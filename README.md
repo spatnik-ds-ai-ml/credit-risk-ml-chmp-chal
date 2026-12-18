@@ -243,14 +243,13 @@ Since the dataset is synthetic, feature
 importance will not be interpreted as
 real-world credit risk drivers.
 
-#### SHAP Global Feature Importance
+### SHAP Beeswarm Plot
 
-![SHAP Feature Importance](credit-risk-ds_ml/results/shap_feature_importance.png)
+credit-risk-ds_ml/results/shap_beeswarm.png
 
-#### SHAP Beeswarm Analysis
+### SHAP Feature Importance
 
-![SHAP Beeswarm Plot](credit-risk-ds_ml/results/shap_beeswarm.png)
----
+credit-risk-ds_ml/results/shap_feature_importance.png
 
 ### 9. Future Enhancements
 

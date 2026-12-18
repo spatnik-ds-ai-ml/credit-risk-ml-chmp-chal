@@ -275,4 +275,47 @@ Limitations include:
 - No deployment to a production environment
 
 The results demonstrate transferable
-machine learning and model
+machine learning and model engineering
+capabilities rather than production-ready
+credit risk models.
+
+---
+
+### 11. Project Repository Structure
+
+The project contains:
+
+- `src/model.py`:
+  Model development and performance evaluation
+
+- `tests/test_model.py`:
+  Automated model tests
+
+- `tests/test_challenger.py`:
+  Champion–Challenger metric tests
+
+- `requirements.txt`:
+  Python dependencies
+
+- `.github/workflows/python-ci.yml`:
+  GitHub Actions CI configuration
+
+- `azure-pipelines.yml`:
+  Azure DevOps pipeline configuration
+
+---
+
+### 12. Key Takeaways
+
+This project demonstrates the integration of:
+
+- Traditional statistical modelling
+- Advanced machine learning
+- Model performance assessment
+- Automated testing
+- Version control
+- Continuous Integration
+
+It highlights how established credit risk
+modelling methodologies can be combined
+with modern data science engineering practices.

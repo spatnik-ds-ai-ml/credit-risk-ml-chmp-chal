@@ -1,6 +1,6 @@
 # Aircraft maintenance scheduling | Operations Research portfolio demo
 
-A compact **mixed-integer linear programming (MILP)** example inspired by maintenance planning and resource allocation challenges in aviation. Built as an independent learning project for a Data Scientist application to **KLM Engineering & Maintenance (vacancy 22876)**.
+A compact **mixed-integer linear programming (MILP)** example inspired by maintenance planning and resource allocation challenges in aviation. Built as an independent learning project for a Data Scientist application to **Aircraft Engineering & Maintenance **.
 
 > **Important:** All aircraft identifiers, maintenance tasks, durations, capacities, and preferences are **synthetic illustrative data**. This is **not** a KLM model, real maintenance guidance, or a production-ready maintenance planning system.
 

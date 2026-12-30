@@ -2,7 +2,7 @@ name: Maintenance scheduler tests
 on:
   push:
     paths:
-      - 'maintenance_scheduler/**'
+      - 'maintenance_scheduler_project/**'
   pull_request:
     paths:
       - 'maintenance_scheduler/**'
@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: maintenance_scheduler
+        working-directory: maintenance_scheduler_project
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
-          cache-dependency-path: maintenance_scheduler/requirements.txt
+          cache-dependency-path: maintenance_scheduler_project/requirements.txt
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Run tests
